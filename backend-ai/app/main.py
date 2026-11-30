@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -8,6 +9,8 @@ from app.core import errors
 from app.core.auth import AuthProvider, UnconfiguredAuthProvider
 from app.core.config import Settings
 from app.repositories.base import CaseRepository, InMemoryCaseRepository
+
+load_dotenv()
 
 
 def create_app(settings: Settings | None = None, repo: CaseRepository | None = None,
