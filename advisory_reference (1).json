@@ -1,0 +1,154 @@
+{
+  "_README": "TEMPLATE. Every field marked null or 'TO_FILL' must be copied from the chosen official source (TNAU / UAS / ICAR package of practices for tomato). Do not fill from memory or AI. Entries stay status=TEMPLATE until a human fills them and sets status=VERIFIED. The backend must refuse to recommend any entry that is not VERIFIED.",
+  "reference_version": "0.1-template",
+  "crop": "tomato",
+  "language_of_source": "TO_FILL (e.g. English)",
+  "source": {
+    "source_id": "SRC-1",
+    "title": "TO_FILL: exact document title",
+    "publisher": "TO_FILL: e.g. TNAU / UAS Bangalore / ICAR institute",
+    "edition_or_year": "TO_FILL",
+    "url_or_file": "TO_FILL: link or file name saved in repo under data/reference_source/",
+    "licence_or_usage_note": "TO_FILL: check licence / terms of use",
+    "accessed_on": "TO_FILL: date you read it",
+    "filled_by": "TO_FILL: team member name"
+  },
+  "pesticide_entry_template": {
+    "_note": "Copy this block for each product listed in the source. Use only products, doses and intervals printed in the source.",
+    "product_id": "PRD-xx",
+    "active_ingredient_or_product_name": null,
+    "dose": null,
+    "dose_unit_and_basis": null,
+    "application_method": null,
+    "number_of_sprays_or_interval": null,
+    "waiting_period_days": null,
+    "ppe": [],
+    "other_safety_instructions": [],
+    "source_ref": {
+      "source_id": "SRC-1",
+      "page_or_section": null
+    }
+  },
+  "global_safety": {
+    "_note": "Only fill if the source has general pesticide-safety text. Code attaches this to every advisory in addition to entry-level safety.",
+    "status": "TEMPLATE",
+    "general_safety_text": null,
+    "source_ref": {
+      "source_id": "SRC-1",
+      "page_or_section": null
+    }
+  },
+  "diseases": [
+    {
+      "entry_id": "TOM-001",
+      "status": "TEMPLATE",
+      "common_name": "Early blight",
+      "plantvillage_class": "Tomato___Early_blight",
+      "symptom_description": null,
+      "favourable_conditions": null,
+      "management": {
+        "cultural_practices": [],
+        "recommended_products": [],
+        "recommended_product_ids": []
+      },
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": null
+      }
+    },
+    {
+      "entry_id": "TOM-002",
+      "status": "TEMPLATE",
+      "common_name": "Late blight",
+      "plantvillage_class": "Tomato___Late_blight",
+      "symptom_description": null,
+      "favourable_conditions": null,
+      "management": {
+        "cultural_practices": [],
+        "recommended_products": [],
+        "recommended_product_ids": []
+      },
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": null
+      }
+    },
+    {
+      "entry_id": "TOM-003",
+      "status": "TEMPLATE",
+      "common_name": "Septoria leaf spot",
+      "plantvillage_class": "Tomato___Septoria_leaf_spot",
+      "symptom_description": null,
+      "favourable_conditions": null,
+      "management": {
+        "cultural_practices": [],
+        "recommended_products": [],
+        "recommended_product_ids": []
+      },
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": null
+      }
+    },
+    {
+      "entry_id": "TOM-004",
+      "status": "TEMPLATE",
+      "common_name": "Bacterial spot",
+      "plantvillage_class": "Tomato___Bacterial_spot",
+      "symptom_description": null,
+      "favourable_conditions": null,
+      "management": {
+        "cultural_practices": [],
+        "recommended_products": [],
+        "recommended_product_ids": []
+      },
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": null
+      }
+    },
+    {
+      "entry_id": "TOM-005",
+      "status": "TEMPLATE",
+      "common_name": "Tomato leaf curl / yellow leaf curl virus",
+      "plantvillage_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "symptom_description": null,
+      "favourable_conditions": null,
+      "management": {
+        "cultural_practices": [],
+        "recommended_products": [],
+        "recommended_product_ids": []
+      },
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": null
+      }
+    },
+    {
+      "entry_id": "TOM-006",
+      "status": "TEMPLATE",
+      "common_name": "Leaf mold",
+      "plantvillage_class": "Tomato___Leaf_Mold",
+      "symptom_description": null,
+      "favourable_conditions": null,
+      "management": {
+        "cultural_practices": [],
+        "recommended_products": [],
+        "recommended_product_ids": []
+      },
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": null
+      }
+    }
+  ],
+  "pesticides": [],
+  "_how_to_finish": [
+    "1. Pick ONE official tomato package of practices (TNAU / UAS / ICAR) and fill the 'source' block. Check its licence.",
+    "2. Keep only the diseases that the source actually covers; delete or add entries to match the source. The list above is a starting point based on PlantVillage tomato classes, not a claim about what your source contains.",
+    "3. For each disease, copy symptom_description, favourable_conditions and management text from the source (short paraphrase is fine, meaning must not change). Add page/section in source_ref.",
+    "4. For each product the source lists, add an object to 'pesticides' using pesticide_entry_template. Copy dose, waiting period and PPE exactly. If the source gives no waiting period or PPE, leave null and tell Person A: the app must escalate rather than recommend.",
+    "5. Set status=VERIFIED only after a second team member re-checks the entry against the source.",
+    "6. Tell Person A the final schema so the backend loads it. Do not change field names without telling them."
+  ]
+}
