@@ -9,7 +9,7 @@ TRANSITIONS: dict[S, frozenset[S]] = {
     S.ANALYZING: frozenset({S.PENDING_REVIEW, S.ESCALATED, S.FAILED}),
     S.PENDING_REVIEW: frozenset({S.APPROVED, S.REJECTED, S.ESCALATED}),
     S.APPROVED: frozenset({S.PENDING_REVIEW}),  # only via a new advisory version (edit)
-    S.ESCALATED: frozenset(),   # terminal for now; expert hand-back is an open decision
+    S.ESCALATED: frozenset({S.PENDING_REVIEW}),  # expert hand-back; see ReviewService.resume_review # terminal for now; expert hand-back is an open decision
     S.REJECTED: frozenset(),
     S.FAILED: frozenset(),
 }
