@@ -30,6 +30,7 @@ class FarmDetails(Strict):
     growth_stage: str | None = Field(default=None, max_length=100)
     location: str | None = Field(default=None, max_length=200)
     recent_weather: str | None = Field(default=None, max_length=500)
+    farmer_notes: str | None = Field(default=None, max_length=500)
     farmer_language: str | None = None  # BCP-47-ish, e.g. "kn"
 
     @field_validator("farmer_id")
