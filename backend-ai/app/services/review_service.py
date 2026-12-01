@@ -9,7 +9,8 @@ from app.core.errors import AppError
 from app.repositories.base import CaseRecord, CaseRepository
 from app.schemas.enums import CaseStatus as S, EscalationCode, ReviewStatus
 from app.schemas.v1 import (ApprovalRequest, ApprovedAdvisory, AuditEntry, EditAdvisoryRequest,
-                            EscalateRequest, EscalationReason, ProposedAdvisory, RejectRequest)
+                            EscalateRequest, EscalationReason, ProposedAdvisory, RejectRequest,
+                            ResumeReviewRequest)
 from app.workflows.state_machine import assert_transition
 
 
@@ -98,6 +99,21 @@ class ReviewService:
         rec.approved = None
         self.repo.save(rec)
 
+    def resume_review(self, case_id: str, req: ResumeReviewRequest, who: Principal, cid: str | None) -> None:
+        """Expert hands an ESCALATED case back to the officer queue (ESCALATED -> PENDING_REVIEW)."""
+        rec = self._load(case_id)
+        a = rec.analysis
+        assert_transition(a.status, S.PENDING_REVIEW)  # 409 INVALID_TRANSITION unless ESCALATED
+        self._current(rec)  # 409 NO_ADVISORY: do not hand back a case the officer cannot act on
+        prior = ", ".join(r.code.value for r in a.escalation_reasons) or "none"
+        self._move(rec, S.PENDING_REVIEW, who, "expert_resume_review", cid, rec.advisory_versions[-1].version, req.note)
+        self._audit(rec, who, "escalation_cleared", S.PENDING_REVIEW, S.PENDING_REVIEW, cid,
+                    detail=f"prior reasons: {prior}"[:1000])
+        a.escalation_required = False  # reasons stay on the record for history
+        a.review_status = ReviewStatus.PENDING
+        rec.approved = None
+        self.repo.save(rec)
+        
     def farmer_advisory(self, case_id: str) -> ApprovedAdvisory:
         """The ONLY path to farmer-facing text: requires APPROVED state and a live approval record."""
         rec = self._load(case_id)

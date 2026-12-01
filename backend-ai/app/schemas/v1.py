@@ -159,7 +159,9 @@ class RejectRequest(Strict):
 class EscalateRequest(Strict):
     reason: str = Field(min_length=3, max_length=1000)
 
-
+class ResumeReviewRequest(Strict):
+    """Expert hands an escalated case back to the officer queue. Identity comes from auth."""
+    note: str = Field(min_length=3, max_length=1000)
 class ApprovedAdvisory(Strict):
     case_id: str
     advisory: ProposedAdvisory
