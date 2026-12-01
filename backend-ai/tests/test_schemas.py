@@ -39,10 +39,14 @@ def test_confidence_range_and_never_calibrated_by_default():
 
 def test_state_machine_has_no_path_to_approved_except_from_pending_review():
     assert [s for s, t in TRANSITIONS.items() if S.APPROVED in t] == [S.PENDING_REVIEW]
-    assert all(not TRANSITIONS[s] for s in (S.REJECTED, S.ESCALATED, S.FAILED))
+    assert all(not TRANSITIONS[s] for s in (S.REJECTED, S.FAILED))
 
 def test_farmer_notes_optional_and_length_limited():
     assert FarmDetails(farmer_id="f1", crop="tomato").farmer_notes is None
     assert FarmDetails(farmer_id="f1", crop="tomato", farmer_notes="x" * 500).farmer_notes == "x" * 500
     with pytest.raises(ValidationError):
         FarmDetails(farmer_id="f1", crop="tomato", farmer_notes="x" * 501)
+
+
+def test_escalated_can_only_return_to_pending_review():
+    assert TRANSITIONS[S.ESCALATED] == frozenset({S.PENDING_REVIEW})
