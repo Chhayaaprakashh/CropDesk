@@ -1,20 +1,20 @@
 {
-  "_README": "TEMPLATE. Every field marked null or 'TO_FILL' must be copied from the chosen official source (TNAU / UAS / ICAR package of practices for tomato). Do not fill from memory or AI. Entries stay status=TEMPLATE until a human fills them and sets status=VERIFIED. The backend must refuse to recommend any entry that is not VERIFIED.",
-  "reference_version": "0.1-template",
+  "_README": "TEMPLATE. Source: NIPHM, AESA Based IPM – Tomato, Package No. 18. All disease and pesticide records must remain status=TEMPLATE until a second team member checks them against the source and confirms current product registration, formulation, dose, waiting period and safety requirements. The backend must refuse to recommend any entry that is not VERIFIED. PlantVillage class mappings must also be confirmed by the team.",
+  "reference_version": "0.2-template",
   "crop": "tomato",
-  "language_of_source": "TO_FILL (e.g. English)",
+  "language_of_source": "English",
   "source": {
     "source_id": "SRC-1",
-    "title": "TO_FILL: exact document title",
-    "publisher": "TO_FILL: e.g. TNAU / UAS Bangalore / ICAR institute",
-    "edition_or_year": "TO_FILL",
-    "url_or_file": "TO_FILL: link or file name saved in repo under data/reference_source/",
-    "licence_or_usage_note": "TO_FILL: check licence / terms of use",
-    "accessed_on": "TO_FILL: date you read it",
-    "filled_by": "TO_FILL: team member name"
+    "title": "AESA Based IPM – Tomato, Package No. 18",
+    "publisher": "NIPHM, DPPQ&S and NCIPM, Government of India",
+    "edition_or_year": "Not stated in document",
+    "url_or_file": "data/reference_source/Tomato.pdf",
+    "licence_or_usage_note": "The document states 'For internal circulation only. Not for sale.' Reuse permission needs confirmation.",
+    "accessed_on": "2026-12-01",
+    "filled_by": "Ayushi Saini"
   },
   "pesticide_entry_template": {
-    "_note": "Copy this block for each product listed in the source. Use only products, doses and intervals printed in the source.",
+    "_note": "Copy this block for each product listed in the source. Use only products, doses and intervals printed in the source. Missing details must remain null or empty; do not infer them.",
     "product_id": "PRD-xx",
     "active_ingredient_or_product_name": null,
     "dose": null,
@@ -30,12 +30,12 @@
     }
   },
   "global_safety": {
-    "_note": "Only fill if the source has general pesticide-safety text. Code attaches this to every advisory in addition to entry-level safety.",
+    "_note": "General precautions copied in concise form from the source. Product-specific PPE is not supplied by the source for every listed product.",
     "status": "TEMPLATE",
-    "general_safety_text": null,
+    "general_safety_text": "Purchase only the quantity required and only properly labelled, sealed products; obtain a bill. Keep pesticides in their original containers, away from food, children and livestock, and do not store them in living areas. Use clean water. Protect the nose, eyes, mouth, ears and hands; the source specifically mentions hand gloves, a face mask and a cap. Read the product label and prepare only the required quantity. Avoid skin contact, spills, inhalation, eating, drinking or smoking while preparing spray solution. Use suitable, non-leaking equipment; never clear a blocked nozzle by mouth. Apply only at the recommended dose and dilution, not in hot sunny or strong windy conditions, not against the wind, and not just before or after rain. Wash equipment after spraying; do not reuse pesticide-mixing containers for domestic purposes. Keep animals and workers out of the field immediately after spraying. Avoid tank-mixing different pesticides. Do not drain leftover spray solution into ponds or water lines. Crush and deeply bury empty containers away from water sources; never reuse them.",
     "source_ref": {
       "source_id": "SRC-1",
-      "page_or_section": null
+      "page_or_section": "Pages 89–90, Section XV, Basic precautions in pesticides usage"
     }
   },
   "diseases": [
@@ -44,33 +44,37 @@
       "status": "TEMPLATE",
       "common_name": "Early blight",
       "plantvillage_class": "Tomato___Early_blight",
-      "symptom_description": null,
-      "favourable_conditions": null,
+      "symptom_description": "Small black lesions appear mainly on older foliage. As spots enlarge, concentric rings form a bull's-eye pattern. Surrounding tissue may turn yellow. Lesions can also affect stems and fruits.",
+      "favourable_conditions": "Warm, rainy and wet weather.",
       "management": {
-        "cultural_practices": [],
+        "cultural_practices": [
+          "Use resistant or tolerant cultivars.",
+          "Change the nursery bed location every season.",
+          "Eradicate weeds and volunteer tomato plants.",
+          "Fertilize properly.",
+          "Avoid planting overlapping crops in adjacent areas."
+        ],
         "recommended_products": [],
-        "recommended_product_ids": []
+        "recommended_product_ids": [
+          "PRD-001",
+          "PRD-002",
+          "PRD-003",
+          "PRD-004",
+          "PRD-005",
+          "PRD-006",
+          "PRD-007",
+          "PRD-008",
+          "PRD-009",
+          "PRD-010",
+          "PRD-011",
+          "PRD-012",
+          "PRD-013",
+          "PRD-014"
+        ]
       },
       "source_ref": {
         "source_id": "SRC-1",
-        "page_or_section": null
-      }
-    },
-    {
-      "entry_id": "TOM-002",
-      "status": "TEMPLATE",
-      "common_name": "Late blight",
-      "plantvillage_class": "Tomato___Late_blight",
-      "symptom_description": null,
-      "favourable_conditions": null,
-      "management": {
-        "cultural_practices": [],
-        "recommended_products": [],
-        "recommended_product_ids": []
-      },
-      "source_ref": {
-        "source_id": "SRC-1",
-        "page_or_section": null
+        "page_or_section": "Pages 29 and 63–64, Sections IV and VIII, Early blight"
       }
     },
     {
@@ -78,8 +82,8 @@
       "status": "TEMPLATE",
       "common_name": "Septoria leaf spot",
       "plantvillage_class": "Tomato___Septoria_leaf_spot",
-      "symptom_description": null,
-      "favourable_conditions": null,
+      "symptom_description": "Small, round to irregular spots with grey centres and dark margins appear on leaves, usually starting from lower leaves and spreading upwards. Spots may merge, causing blighting and complete defoliation. Stems and flowers may sometimes be attacked; fruits are rarely attacked.",
+      "favourable_conditions": "Poor plant vigour due to nutrient inadequacy or late-season conditions; high humidity or persistent dew around 25°C; moist weather with intermittent showers.",
       "management": {
         "cultural_practices": [],
         "recommended_products": [],
@@ -87,68 +91,316 @@
       },
       "source_ref": {
         "source_id": "SRC-1",
-        "page_or_section": null
+        "page_or_section": "Pages 61–62, Section VIII, Septoria leaf spot. The source leaves the management page reference blank."
       }
     },
     {
       "entry_id": "TOM-004",
       "status": "TEMPLATE",
-      "common_name": "Bacterial spot",
+      "common_name": "Bacterial leaf spot",
       "plantvillage_class": "Tomato___Bacterial_spot",
-      "symptom_description": null,
-      "favourable_conditions": null,
+      "symptom_description": "Infected leaves develop small, brown, water-soaked circular spots surrounded by yellowish halos. Severe infection may cause defoliation. Green fruits develop raised, enlarged water-soaked spots that become irregular, light brown, slightly sunken and scabby.",
+      "favourable_conditions": "Moist weather, splattering rains, high humidity and persistent dew.",
       "management": {
         "cultural_practices": [],
         "recommended_products": [],
-        "recommended_product_ids": []
+        "recommended_product_ids": [
+          "PRD-015"
+        ]
       },
       "source_ref": {
         "source_id": "SRC-1",
-        "page_or_section": null
+        "page_or_section": "Pages 29–30 and 64, Sections IV and VIII, Bacterial leaf spot"
       }
     },
     {
       "entry_id": "TOM-005",
       "status": "TEMPLATE",
-      "common_name": "Tomato leaf curl / yellow leaf curl virus",
+      "common_name": "Tomato leaf curl",
       "plantvillage_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-      "symptom_description": null,
-      "favourable_conditions": null,
+      "symptom_description": "Plants show severe stunting, downward rolling and crinkling of leaves. Newly emerging leaves become slightly yellow and later curl. Older leaves become leathery and brittle. Nodes and internodes become shorter, and plants develop a bushy appearance.",
+      "favourable_conditions": "Whitefly is the vector responsible for transmitting leaf curl virus.",
       "management": {
-        "cultural_practices": [],
+        "cultural_practices": [
+          "Raise the nursery under protected conditions using netting of sufficient mesh size to prevent whitefly entry.",
+          "Select seeds from healthy, disease-free plants.",
+          "Carefully remove and destroy infected plants in the nursery.",
+          "Do not transplant seedlings infected with the viral disease."
+        ],
         "recommended_products": [],
-        "recommended_product_ids": []
+        "recommended_product_ids": [
+          "PRD-016"
+        ]
       },
       "source_ref": {
         "source_id": "SRC-1",
-        "page_or_section": null
-      }
-    },
-    {
-      "entry_id": "TOM-006",
-      "status": "TEMPLATE",
-      "common_name": "Leaf mold",
-      "plantvillage_class": "Tomato___Leaf_Mold",
-      "symptom_description": null,
-      "favourable_conditions": null,
-      "management": {
-        "cultural_practices": [],
-        "recommended_products": [],
-        "recommended_product_ids": []
-      },
-      "source_ref": {
-        "source_id": "SRC-1",
-        "page_or_section": null
+        "page_or_section": "Pages 30 and 65–66, Sections IV and VIII, Leaf curl"
       }
     }
   ],
-  "pesticides": [],
+  "pesticides": [
+    {
+      "product_id": "PRD-001",
+      "active_ingredient_or_product_name": "Azoxystrobin 23% SC",
+      "dose": "200 ml",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-002",
+      "active_ingredient_or_product_name": "Captan 50% WP",
+      "dose": "1000 g",
+      "dose_unit_and_basis": "In 300–400 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": 6,
+      "ppe": [],
+      "other_safety_instructions": [
+        "The source safety table lists a 6-day waiting period for Captan; confirm formulation-specific applicability."
+      ],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Pages 29 and 88, Early blight chemical control and pesticide safety parameters"
+      }
+    },
+    {
+      "product_id": "PRD-003",
+      "active_ingredient_or_product_name": "Captan 75% WP",
+      "dose": "666.8 g",
+      "dose_unit_and_basis": "In 400 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": 6,
+      "ppe": [],
+      "other_safety_instructions": [
+        "The source safety table lists a 6-day waiting period for Captan; confirm formulation-specific applicability."
+      ],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Pages 29 and 88, Early blight chemical control and pesticide safety parameters"
+      }
+    },
+    {
+      "product_id": "PRD-004",
+      "active_ingredient_or_product_name": "Copper oxychloride 50% WP",
+      "dose": "1000 g",
+      "dose_unit_and_basis": "In 300–400 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [
+        "The source safety table shows '--' for the waiting period; it does not provide a numeric value."
+      ],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Pages 29 and 88, Early blight chemical control and pesticide safety parameters"
+      }
+    },
+    {
+      "product_id": "PRD-005",
+      "active_ingredient_or_product_name": "Copper sulphate 2.62% SC",
+      "dose": "400 ml",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-006",
+      "active_ingredient_or_product_name": "Iprodione 50% WP",
+      "dose": "600 g",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-007",
+      "active_ingredient_or_product_name": "Kitazin 48% EC",
+      "dose": "80 ml",
+      "dose_unit_and_basis": "In 80 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-008",
+      "active_ingredient_or_product_name": "Mancozeb 35% SC",
+      "dose": "200 g",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": 10,
+      "ppe": [],
+      "other_safety_instructions": [
+        "The source safety table lists a 10-day waiting period for Mancozeb; confirm formulation-specific applicability."
+      ],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Pages 29 and 88, Early blight chemical control and pesticide safety parameters"
+      }
+    },
+    {
+      "product_id": "PRD-009",
+      "active_ingredient_or_product_name": "Mancozeb 75% WG",
+      "dose": "400 g",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": 10,
+      "ppe": [],
+      "other_safety_instructions": [
+        "The source safety table lists a 10-day waiting period for Mancozeb; confirm formulation-specific applicability."
+      ],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Pages 29 and 88, Early blight chemical control and pesticide safety parameters"
+      }
+    },
+    {
+      "product_id": "PRD-010",
+      "active_ingredient_or_product_name": "Pyraclostrobin 20% WG",
+      "dose": "150–200 g",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-011",
+      "active_ingredient_or_product_name": "Zineb 75% WP",
+      "dose": "600–800 g",
+      "dose_unit_and_basis": "In 300–400 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-012",
+      "active_ingredient_or_product_name": "Ziram 80% WP",
+      "dose": "600–800 g",
+      "dose_unit_and_basis": "In 300–400 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-013",
+      "active_ingredient_or_product_name": "Famoxadone 16.6% + cymoxanil 22.1% SC",
+      "dose": "200 g",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-014",
+      "active_ingredient_or_product_name": "Metiram 55% + pyraclostrobin 5% WG",
+      "dose": "600–700 g",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 29, Early blight chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-015",
+      "active_ingredient_or_product_name": "Streptomycin sulfate 9% + tetracycline hydrochloride 1% SP solution (streptocycline)",
+      "dose": "40–100 ppm",
+      "dose_unit_and_basis": "Concentration in spray solution",
+      "application_method": "Spray",
+      "number_of_sprays_or_interval": "Two sprays: one before transplanting in seed beds and another after transplanting in the main field; the source says to apply after appearance of first true leaves.",
+      "waiting_period_days": null,
+      "ppe": [],
+      "other_safety_instructions": [
+        "The source does not state a waiting period or product-specific PPE here; verification is required before any recommendation."
+      ],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Page 30, Bacterial leaf spot chemical control"
+      }
+    },
+    {
+      "product_id": "PRD-016",
+      "active_ingredient_or_product_name": "Imidacloprid 17.8% SL",
+      "dose": "60–70 ml",
+      "dose_unit_and_basis": "In 200 L of water per acre",
+      "application_method": "Root dip of seedling roots for 15 minutes before transplanting; stated for management of the leaf curl vector.",
+      "number_of_sprays_or_interval": null,
+      "waiting_period_days": 3,
+      "ppe": [],
+      "other_safety_instructions": [
+        "The source safety table lists a 3-day waiting period for imidacloprid, but does not specify the 17.8% SL formulation in that table; formulation-specific applicability must be confirmed."
+      ],
+      "source_ref": {
+        "source_id": "SRC-1",
+        "page_or_section": "Pages 30 and 86, Leaf curl management and pesticide safety parameters"
+      }
+    }
+  ],
   "_how_to_finish": [
-    "1. Pick ONE official tomato package of practices (TNAU / UAS / ICAR) and fill the 'source' block. Check its licence.",
-    "2. Keep only the diseases that the source actually covers; delete or add entries to match the source. The list above is a starting point based on PlantVillage tomato classes, not a claim about what your source contains.",
-    "3. For each disease, copy symptom_description, favourable_conditions and management text from the source (short paraphrase is fine, meaning must not change). Add page/section in source_ref.",
-    "4. For each product the source lists, add an object to 'pesticides' using pesticide_entry_template. Copy dose, waiting period and PPE exactly. If the source gives no waiting period or PPE, leave null and tell Person A: the app must escalate rather than recommend.",
-    "5. Set status=VERIFIED only after a second team member re-checks the entry against the source.",
-    "6. Tell Person A the final schema so the backend loads it. Do not change field names without telling them."
+    "All entries are TEMPLATE and must remain so until a second team member verifies them against the PDF.",
+    "The source leaves Septoria leaf spot management blank; no management recommendation has been invented.",
+    "The PDF's pesticide recommendations are transcribed from the source and are not confirmation of current registration or safe/current use. Confirm current Indian registration, crop-label approval, formulation, dose and waiting period before enabling any recommendation.",
+    "A missing waiting period or product-specific PPE must trigger escalation; do not guess or allow the backend to recommend the product.",
+    "Confirm the PlantVillage class mappings with the model/data teammate, especially the leaf-curl mapping.",
+    "Confirm permission to reuse the NIPHM document because it states 'For internal circulation only. Not for sale.'",
+    "Tell Person A the final schema so the backend loads it. Do not change field names without telling them."
   ]
 }
