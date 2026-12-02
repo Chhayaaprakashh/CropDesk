@@ -32,7 +32,7 @@ export default function Advisory() {
   if (err) return <p className="error">{err}</p>;
   if (!s) return <p>Loading…</p>;
 
-  const a = s.advisory?.advisory;
+  const a = s.advisory;
   return (
     <div className="card">
       <h1>Your report</h1>
@@ -44,7 +44,7 @@ export default function Advisory() {
           <div className="safety"><strong>Safety</strong><ul>{a.safety_instructions.map((x) => <li key={x}>{x}</li>)}</ul></div>
           {audio?.status === "GENERATED" && audio.audio_ref
             ? <audio controls src={audio.audio_ref} />
-            : <p className="muted">{audio ? "Audio is not available for this advisory." : "Preparing audio…"}</p>}
+            : <p className="muted">{audio ? (audio.status === "UNSUPPORTED_LANGUAGE" ? "Audio is not available in this language yet." : "Audio is not available for this advisory.") : "Preparing audio…"}</p>}
         </>
       ) : s.status === "ESCALATED" ? (
         <div className="warn">

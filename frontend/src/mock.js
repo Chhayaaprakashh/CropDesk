@@ -54,7 +54,7 @@ export const mockApi = {
     const esc = c.escalation_reasons[0];
     return {
       case_id: id, status: c.status, language: c.farm.farmer_language,
-      advisory: c.status === "APPROVED" ? { case_id: id, advisory: c.proposed_advisory, reviewer_id: "officer_demo", approved_at: c.updated_at, review_notes: null } : null,
+      advisory: c.status === "APPROVED" ? { version: c.proposed_advisory.version, text: c.proposed_advisory.text, language: c.proposed_advisory.language, safety_instructions: c.proposed_advisory.safety_instructions } : null,
       needs_from_farmer: esc?.needs_from_farmer || null,
     };
   },
