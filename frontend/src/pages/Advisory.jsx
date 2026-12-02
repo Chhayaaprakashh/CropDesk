@@ -36,7 +36,7 @@ export default function Advisory() {
   return (
     <div className="card">
       <h1>Your report</h1>
-      <p className="muted">Reference: {id}</p>
+      <p className="muted">Your reference: <strong>{id}</strong>. Keep it to check this report later. <Link to="/track">Check another report</Link></p>
       {s.status === "APPROVED" && a ? (
         <>
           <p className="muted">Language: {langName(a.language)}</p>

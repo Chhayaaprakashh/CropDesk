@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { addMyReport } from "../myReports";
 import { api, SEND_NOTES } from "../api";
 import AudioRecorder from "../components/AudioRecorder";
 import { LANGS, dateDaysAgo } from "../util";
@@ -51,6 +52,7 @@ export default function Intake() {
     };
     try {
       const { case_id } = await api.submitCase({ farm, client_request_id: requestId.current }, image, audio);
+      addMyReport(case_id);
       nav(`/advisory/${case_id}`);
     } catch (x) {
       setErr(x.message + (x.ref ? ` (ref ${x.ref})` : ""));
@@ -60,6 +62,7 @@ export default function Intake() {
   return (
     <form className="card" onSubmit={submit}>
       <h1>Report a crop problem</h1>
+      <p className="muted">Already sent a report? <Link to="/track">Check its status</Link></p>
       <p className="muted">Crop: Tomato. Send one clear photo of the affected leaf and, if you can, a short voice note.</p>
 
       <label>Leaf photo (JPG, PNG or WebP)
