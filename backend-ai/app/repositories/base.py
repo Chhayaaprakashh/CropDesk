@@ -26,6 +26,10 @@ class CaseRepository(ABC):
     @abstractmethod
     def find_by_client_request_id(self, client_request_id: str) -> CaseRecord | None: ...
 
+    def list_all(self) -> list[CaseRecord]:
+        """All cases (staff queue). Real stores should override with a paged query."""
+        raise NotImplementedError
+
 
 class InMemoryCaseRepository(CaseRepository):
     """DEVELOPMENT/TEST ONLY. Not durable; not a production store."""
@@ -39,6 +43,9 @@ class InMemoryCaseRepository(CaseRepository):
 
     def save(self, record):
         self._d[record.analysis.case_id] = record.model_copy(deep=True)
+
+    def list_all(self):
+        return [r.model_copy(deep=True) for r in self._d.values()]
 
     def find_by_client_request_id(self, client_request_id):
         for r in self._d.values():

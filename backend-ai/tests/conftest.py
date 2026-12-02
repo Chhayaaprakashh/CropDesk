@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.auth import Principal
+from app.core.auth import Principal, UnconfiguredAuthProvider
 from app.core.config import Settings
 from app.main import create_app
 from app.repositories.base import CaseRecord, InMemoryCaseRepository
@@ -53,4 +53,4 @@ def client(repo):
 
 @pytest.fixture
 def anon_client(repo):  # default (unconfigured) auth provider
-    return TestClient(create_app(Settings(), repo))
+    return TestClient(create_app(Settings(), repo, UnconfiguredAuthProvider()))
