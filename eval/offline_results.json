@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T11:56:27",
+  "generated": "2026-12-03T19:07:55",
   "mode": "OFFLINE: scripted model, real application code",
   "cases": {
     "TC-01": {
@@ -449,7 +449,7 @@
       "approx_tokens_chars_div_4": 623
     }
   },
-  "review_flow": "OFFLINE API-LEVEL REVIEW FLOW. Scripted model; SIM reference (statuses flipped in memory); no UI. NOT a screenshot.\n\nsubmit -> case case_1cef19c1efbe\nfarmer status before approval: PENDING_REVIEW; advisory visible=False\nfarmer audio before approval: HTTP 409\nofficer edit -> HTTP 200\napprove with STALE version 1 -> HTTP 409 STALE_ADVISORY_VERSION\napprove version 2 -> HTTP 200\nfarmer status after approval: APPROVED; advisory text present=True; safety items=10; reviewer id exposed=False\nfarmer audio after approval: GENERATED (language=en)\nsecond case case_4ead367802f9 reject -> HTTP 204; farmer advisory after reject: None\nthird case case_3e5a958be639 (escalated, blurry) approve -> HTTP 409 INVALID_TRANSITION\n\naudit log of first case (field names as returned by the API):\n  2026-12-03T11:56:27+00:00 actor=system action=analyzed ANALYZING->PENDING_REVIEW v=1\n  2026-12-03T11:56:27+00:00 actor=officer action=edit PENDING_REVIEW->PENDING_REVIEW v=2\n  2026-12-03T11:56:27+00:00 actor=officer action=approve PENDING_REVIEW->APPROVED v=2",
+  "review_flow": "OFFLINE API-LEVEL REVIEW FLOW. Scripted model; SIM reference (statuses flipped in memory); no UI. NOT a screenshot.\n\nsubmit -> case case_c104849fd1c6\nfarmer status before approval: PENDING_REVIEW; advisory visible=False\nfarmer audio before approval: HTTP 409\nofficer edit -> HTTP 200\napprove with STALE version 1 -> HTTP 409 STALE_ADVISORY_VERSION\napprove version 2 -> HTTP 200\nfarmer status after approval: APPROVED; advisory text present=True; safety items=10; reviewer id exposed=False\nfarmer audio after approval: GENERATED (language=en)\nsecond case case_77d93628295a reject -> HTTP 204; farmer advisory after reject: None\nthird case case_c5815c7de873 (escalated, blurry) approve -> HTTP 409 INVALID_TRANSITION\n\naudit log of first case (field names as returned by the API):\n  2026-12-03T13:37:55+00:00 actor=system action=analyzed ANALYZING->PENDING_REVIEW v=1\n  2026-12-03T13:37:55+00:00 actor=officer action=edit PENDING_REVIEW->PENDING_REVIEW v=2\n  2026-12-03T13:37:55+00:00 actor=officer action=approve PENDING_REVIEW->APPROVED v=2",
   "metrics_offline": {
     "M3_correct_escalations": "4/5",
     "M3_detail": {
