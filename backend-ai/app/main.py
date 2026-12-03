@@ -46,6 +46,11 @@ def create_app(settings: Settings | None = None, repo: CaseRepository | None = N
     app.state.media = media or FileMediaStore.from_env()
     app.state.analyzer = analyzer or NotImplementedAnalyzer()
     app.state.nexus = nexus or NexusClient(settings)
+    if analyzer is None and os.environ.get("ANALYZER", "").lower() == "pipeline":
+        from app.pipeline.analyzer import build_pipeline_analyzer
+        app.state.analyzer = build_pipeline_analyzer(
+            app.state.nexus, os.environ.get("USAGE_LOG_PATH", "var/usage.jsonl"),
+            compact_prompts=os.environ.get("COMPACT_PROMPTS", "") == "1")
     app.state.limiters = {
         "login": RateLimiter(5, 300),
         "submit": RateLimiter(_int("PUBLIC_SUBMIT_LIMIT_PER_HOUR", 30), 3600),
