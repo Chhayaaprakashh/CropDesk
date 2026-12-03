@@ -54,3 +54,10 @@ def client(repo):
 @pytest.fixture
 def anon_client(repo):  # default (unconfigured) auth provider
     return TestClient(create_app(Settings(), repo, UnconfiguredAuthProvider()))
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _tests_never_use_the_pipeline_from_dotenv(monkeypatch):
+    """Your local .env may say ANALYZER=pipeline; tests must start from the 501 default."""
+    monkeypatch.setenv("ANALYZER", "")

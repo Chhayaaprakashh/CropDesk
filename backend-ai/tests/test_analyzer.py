@@ -114,3 +114,9 @@ def test_transcription_failure_escalates():
 def test_future_planting_date_is_a_conflict():
     rec = analyze(Fake(VISION_OK), planting_date=TODAY + timedelta(days=10))
     assert EC.CONFLICTING_EVIDENCE in codes(rec) and rec.analysis.conflicting_evidence
+
+def test_env_switch_selects_the_pipeline(monkeypatch):
+    from app.main import create_app
+    assert type(create_app().state.analyzer).__name__ == "NotImplementedAnalyzer"   # default
+    monkeypatch.setenv("ANALYZER", "pipeline")
+    assert type(create_app().state.analyzer).__name__ == "PipelineAnalyzer"
