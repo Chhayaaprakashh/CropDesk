@@ -3,7 +3,8 @@ import { mockApi } from "./mock";
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 // Send the free-text notes/question field only after the backend adds `farmer_notes` to FarmDetails (it rejects unknown fields).
 export const SEND_NOTES = import.meta.env.VITE_SEND_NOTES === "true";
-const BASE = "/api/v1";
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const BASE = `${API_ORIGIN}/api/v1`;
 const TOKEN_KEY = "cd_token";
 
 export const session = {
