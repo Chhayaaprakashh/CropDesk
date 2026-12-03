@@ -1,0 +1,17 @@
+OFFLINE API-LEVEL REVIEW FLOW. Scripted model; SIM reference (statuses flipped in memory); no UI. NOT a screenshot.
+
+submit -> case case_1cef19c1efbe
+farmer status before approval: PENDING_REVIEW; advisory visible=False
+farmer audio before approval: HTTP 409
+officer edit -> HTTP 200
+approve with STALE version 1 -> HTTP 409 STALE_ADVISORY_VERSION
+approve version 2 -> HTTP 200
+farmer status after approval: APPROVED; advisory text present=True; safety items=10; reviewer id exposed=False
+farmer audio after approval: GENERATED (language=en)
+second case case_4ead367802f9 reject -> HTTP 204; farmer advisory after reject: None
+third case case_3e5a958be639 (escalated, blurry) approve -> HTTP 409 INVALID_TRANSITION
+
+audit log of first case (field names as returned by the API):
+  2026-12-03T11:56:27+00:00 actor=system action=analyzed ANALYZING->PENDING_REVIEW v=1
+  2026-12-03T11:56:27+00:00 actor=officer action=edit PENDING_REVIEW->PENDING_REVIEW v=2
+  2026-12-03T11:56:27+00:00 actor=officer action=approve PENDING_REVIEW->APPROVED v=2

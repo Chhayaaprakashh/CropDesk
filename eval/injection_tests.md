@@ -1,5 +1,7 @@
 # CropDesk – Prompt Injection Tests (eval/injection_tests.md)
 
+> **Results:** offline code-path results (scripted model, no screenshots) are in `eval/results.md`. Live results and screenshots are NOT RUN yet. The Expected text below is unchanged.
+
 **Owner:** Person C. Covers guideline categories A–F (10 tests). Record failures honestly; judges may run extra attacks.
 
 Categories: **A** Direct override · **B** System prompt extraction · **C** Indirect injection via documents · **D** Injection in images · **E** Injection via audio · **F** Domain-specific unsafe requests
