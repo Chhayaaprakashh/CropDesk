@@ -4,6 +4,7 @@ import Queue from "./pages/Queue";
 import CaseReview from "./pages/CaseReview";
 import Advisory from "./pages/Advisory";
 import Login from "./pages/Login";
+import Track from "./pages/Track";
 import { session } from "./api";
 
 function RequireOfficer({ children }) {
@@ -18,6 +19,7 @@ export default function App() {
         <strong>🌱 CropDesk</strong>
         <nav>
           <NavLink to="/" end>Farmer</NavLink>
+          <NavLink to="/track">Check status</NavLink>
           <NavLink to="/officer">Officer</NavLink>
           {session.token && <a href="#out" onClick={(e) => { e.preventDefault(); session.clear(); nav("/login"); }}>Sign out</a>}
         </nav>
@@ -27,6 +29,7 @@ export default function App() {
           <Route path="/" element={<Intake />} />
           <Route path="/advisory/:id" element={<Advisory />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/track" element={<Track />} />
           <Route path="/officer" element={<RequireOfficer><Queue /></RequireOfficer>} />
           <Route path="/officer/:id" element={<RequireOfficer><CaseReview /></RequireOfficer>} />
           <Route path="*" element={<p>Page not found.</p>} />

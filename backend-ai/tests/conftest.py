@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.auth import Principal
+from app.core.auth import Principal, UnconfiguredAuthProvider
 from app.core.config import Settings
 from app.main import create_app
 from app.repositories.base import CaseRecord, InMemoryCaseRepository
@@ -53,4 +53,12 @@ def client(repo):
 
 @pytest.fixture
 def anon_client(repo):  # default (unconfigured) auth provider
-    return TestClient(create_app(Settings(), repo))
+    return TestClient(create_app(Settings(), repo, UnconfiguredAuthProvider()))
+
+
+@pytest.fixture(autouse=True)
+def _isolate_env(monkeypatch):
+    """Tests must not depend on the developer's .env (it is loaded when app.main is imported)."""
+    for name in ("ANALYZER", "COMPACT_PROMPTS", "USAGE_LOG_PATH", "AUTH_SECRET", "OFFICER_USERNAME", "OFFICER_PASSWORD",
+                 "EXPERT_USERNAME", "EXPERT_PASSWORD", "MEDIA_STORAGE_DIR"):
+        monkeypatch.delenv(name, raising=False)
