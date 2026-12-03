@@ -54,3 +54,11 @@ def client(repo):
 @pytest.fixture
 def anon_client(repo):  # default (unconfigured) auth provider
     return TestClient(create_app(Settings(), repo, UnconfiguredAuthProvider()))
+
+
+@pytest.fixture(autouse=True)
+def _isolate_env(monkeypatch):
+    """Tests must not depend on the developer's .env (it is loaded when app.main is imported)."""
+    for name in ("ANALYZER", "COMPACT_PROMPTS", "USAGE_LOG_PATH", "AUTH_SECRET", "OFFICER_USERNAME", "OFFICER_PASSWORD",
+                 "EXPERT_USERNAME", "EXPERT_PASSWORD", "MEDIA_STORAGE_DIR"):
+        monkeypatch.delenv(name, raising=False)

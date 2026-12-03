@@ -10,6 +10,7 @@ from app.nexus.client import NexusAudio, NexusError
 from app.repositories.base import InMemoryCaseRepository
 from app.schemas.enums import CaseStatus, EscalationCode
 from app.schemas.v1 import ApprovedAdvisory, EscalationReason
+from app.services.analysis_port import NotImplementedAnalyzer
 from app.services.media_store import InMemoryMediaStore
 from tests.conftest import CID, make_record
 
@@ -66,7 +67,7 @@ def approve(repo, lang="hi"):
 
 
 def test_submit_501_until_pipeline_is_plugged_in():
-    c, _, _ = build()
+    c, _, _ = build(analyzer=NotImplementedAnalyzer())  # explicit: do not depend on ANALYZER in the developer's .env
     r = post_case(c)
     assert r.status_code == 501 and r.json()["code"] == "ANALYSIS_NOT_IMPLEMENTED"
 
