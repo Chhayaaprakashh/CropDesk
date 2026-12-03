@@ -1,0 +1,38 @@
+{
+  "_README": "DRAFT fixed symptom vocabulary for the vision step and for code-based scoring. Every symptom below paraphrases the symptom_description text of an entry in data/advisory_reference.json (source: SRC-1, Tomato.pdf); nothing was added from outside that text. It was drafted with AI assistance and has NOT been checked against the PDF: status stays TEMPLATE until a second team member compares each symptom and each disease link with the source and changes the status to VERIFIED. Until then the officer sees a note that the cause ranking uses an unverified vocabulary. This file never contains doses or products.",
+  "vocabulary_version": "draft-1",
+  "status": "TEMPLATE",
+  "source_id": "SRC-1",
+  "drafted_by": "Gagandeep, with AI assistance, from the reference symptom text",
+  "symptoms": [
+    {"id": "SYM_LESION_BLACK_SMALL", "description": "Small black lesions on leaves, mainly older leaves", "plant_part": "leaf"},
+    {"id": "SYM_LESION_CONCENTRIC_RINGS", "description": "Spots with concentric rings forming a bull's-eye pattern", "plant_part": "leaf"},
+    {"id": "SYM_YELLOW_HALO", "description": "Yellow tissue or a yellowish halo around spots", "plant_part": "leaf"},
+    {"id": "SYM_STEM_LESION", "description": "Lesions or spots on stems", "plant_part": "stem"},
+    {"id": "SYM_FRUIT_LESION", "description": "Lesions on fruits", "plant_part": "fruit"},
+    {"id": "SYM_SPOT_GREY_CENTRE_DARK_MARGIN", "description": "Small round to irregular spots with grey centres and dark margins", "plant_part": "leaf"},
+    {"id": "SYM_LOWER_LEAVES_FIRST", "description": "Spots start on the lower leaves and spread upwards", "plant_part": "leaf"},
+    {"id": "SYM_SPOTS_MERGE_BLIGHT", "description": "Spots merge together and blight large parts of the leaf", "plant_part": "leaf"},
+    {"id": "SYM_DEFOLIATION", "description": "Heavy leaf drop (defoliation)", "plant_part": "whole_plant"},
+    {"id": "SYM_SPOT_BROWN_WATER_SOAKED", "description": "Small brown, water-soaked, circular spots on leaves", "plant_part": "leaf"},
+    {"id": "SYM_FRUIT_RAISED_SCABBY", "description": "Raised, water-soaked, scabby or slightly sunken spots on green fruit", "plant_part": "fruit"},
+    {"id": "SYM_LEAF_CURL_DOWNWARD", "description": "Leaves rolling downwards and crinkling", "plant_part": "leaf"},
+    {"id": "SYM_STUNTING", "description": "Severe stunting of the plant", "plant_part": "whole_plant"},
+    {"id": "SYM_NEW_LEAVES_YELLOW", "description": "Newly emerging leaves slightly yellow, later curling", "plant_part": "leaf"},
+    {"id": "SYM_LEAVES_LEATHERY_BRITTLE", "description": "Older leaves leathery and brittle", "plant_part": "leaf"},
+    {"id": "SYM_BUSHY_SHORT_INTERNODES", "description": "Bushy look with shortened nodes and internodes", "plant_part": "whole_plant"}
+  ],
+  "context_tags": [
+    {"id": "rain", "description": "Recent rain, showers or wet weather"},
+    {"id": "humid", "description": "High humidity"},
+    {"id": "dew", "description": "Persistent dew"},
+    {"id": "warm", "description": "Warm weather"},
+    {"id": "whitefly", "description": "Whiteflies seen on the plants"}
+  ],
+  "diseases": [
+    {"entry_id": "TOM-001", "symptom_ids": ["SYM_LESION_BLACK_SMALL", "SYM_LESION_CONCENTRIC_RINGS", "SYM_YELLOW_HALO", "SYM_STEM_LESION", "SYM_FRUIT_LESION"], "context_tags": ["warm", "rain"]},
+    {"entry_id": "TOM-003", "symptom_ids": ["SYM_SPOT_GREY_CENTRE_DARK_MARGIN", "SYM_LOWER_LEAVES_FIRST", "SYM_SPOTS_MERGE_BLIGHT", "SYM_DEFOLIATION", "SYM_STEM_LESION"], "context_tags": ["humid", "dew", "rain"]},
+    {"entry_id": "TOM-004", "symptom_ids": ["SYM_SPOT_BROWN_WATER_SOAKED", "SYM_YELLOW_HALO", "SYM_DEFOLIATION", "SYM_FRUIT_RAISED_SCABBY"], "context_tags": ["rain", "humid", "dew"]},
+    {"entry_id": "TOM-005", "symptom_ids": ["SYM_LEAF_CURL_DOWNWARD", "SYM_STUNTING", "SYM_NEW_LEAVES_YELLOW", "SYM_LEAVES_LEATHERY_BRITTLE", "SYM_BUSHY_SHORT_INTERNODES"], "context_tags": ["whitefly"]}
+  ]
+}
